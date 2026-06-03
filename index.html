@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4d4d,#ff914d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* LOGIN */
+
+#login{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    width:350px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+#foto{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:2px solid #ff6b4d;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#ff5c5c;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* CENA */
+
+#cena{
+    display:none;
+    width:100vw;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SNOOPY */
+
+#snoopy{
+    position:absolute;
+    bottom:120px;
+    width:220px;
+    left:-300px;
+}
+
+.entrar{
+    animation:andar 4s forwards;
+}
+
+@keyframes andar{
+    from{
+        left:-300px;
+    }
+    to{
+        left:calc(50% - 110px);
+    }
+}
+
+/* CAIXA PEDIDO */
+
+#pedido{
+    position:absolute;
+    left:50%;
+    top:25%;
+    transform:translateX(-50%);
+    background:black;
+    color:white;
+    padding:20px 30px;
+    border-radius:15px;
+    font-size:30px;
+    opacity:0;
+}
+
+.mostrarPedido{
+    animation:aparecer .8s forwards;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateX(-50%) scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:translateX(-50%) scale(1);
+    }
+}
+
+/* CAIXA GIGANTE */
+
+#caixaGigante{
+    width:260px;
+    height:260px;
+    background:black;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:-300px;
+    border-radius:20px;
+}
+
+.cair{
+    animation:cair .5s forwards;
+}
+
+@keyframes cair{
+    from{
+        top:-300px;
+    }
+    to{
+        top:220px;
+    }
+}
+
+/* TREMOR */
+
+.tremor{
+    animation:tremor .4s;
+}
+
+@keyframes tremor{
+    0%{transform:translate(5px,0)}
+    25%{transform:translate(-5px,0)}
+    50%{transform:translate(5px,0)}
+    75%{transform:translate(-5px,0)}
+    100%{transform:translate(0,0)}
+}
+
+/* QUEDA */
+
+.despencar{
+    animation:despencar 1.5s forwards;
+}
+
+@keyframes despencar{
+    to{
+        transform:
+        translateY(1200px)
+        rotate(720deg);
+        opacity:0;
+    }
+}
+
+/* MENSAGEM FINAL */
+
+#final{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    display:none;
+}
+
+#final h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+#final p{
+    font-size:22px;
+    line-height:1.6;
+}
+
+.aparecerFinal{
+    animation:fadeFinal 1s forwards;
+}
+
+@keyframes fadeFinal{
+    from{
+        opacity:0;
+        transform:translate(-50%,-40%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+
+/* CORAÇÕES */
+
+.coracao{
+    position:absolute;
+    font-size:25px;
+    animation:subir 6s linear forwards;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-900px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div id="login">
+
+    <img src="foto.jpg" id="foto">
+
+    <h2>Digite a senha ❤️</h2>
+
+    <input
+    type="password"
+    id="senha"
+    placeholder="Senha">
+
+    <button onclick="entrar()">
+        Entrar
+    </button>
+
+</div>
+
+<div id="cena">
+
+    <img src="download.jpg" id="snoopy">
+
+    <div id="pedido">
+        Namora cmg? ❤️
+    </div>
+
+    <div id="caixaGigante"></div>
+
+    <div id="final">
+
+        <h1>😂❤️</h1>
+
+        <p>
+        Brincadeira ksksk ❤️
+        <br><br>
+        Só tô com saudades,
+        meu bem.
+        <br><br>
+        Mas uma hora o pedido vem.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function entrar(){
+
+    let senha =
+    document.getElementById("senha").value;
+
+    if(senha !== "125"){
+        alert("Senha incorreta 😜");
+        return;
+    }
+
+    document.getElementById("login")
+    .style.display = "none";
+
+    document.getElementById("cena")
+    .style.display = "block";
+
+    const snoopy =
+    document.getElementById("snoopy");
+
+    const pedido =
+    document.getElementById("pedido");
+
+    const caixa =
+    document.getElementById("caixaGigante");
+
+    const final =
+    document.getElementById("final");
+
+    snoopy.classList.add("entrar");
+
+    setTimeout(()=>{
+
+        pedido.classList.add("mostrarPedido");
+
+    },4000);
+
+    setTimeout(()=>{
+
+        caixa.classList.add("cair");
+
+        document.body.classList.add("tremor");
+
+    },9000);
+
+    setTimeout(()=>{
+
+        snoopy.classList.add("despencar");
+        pedido.classList.add("despencar");
+
+    },9500);
+
+    setTimeout(()=>{
+
+        final.style.display="block";
+        final.classList.add("aparecerFinal");
+
+        iniciarCoracoes();
+
+    },11000);
+
+}
+
+function iniciarCoracoes(){
+
+    setInterval(()=>{
+
+        let c =
+        document.createElement("div");
+
+        c.className="coracao";
+
+        c.innerHTML="❤️";
+
+        c.style.left =
+        Math.random()*100+"vw";
+
+        c.style.bottom="-50px";
+
+        c.style.fontSize =
+        (20+Math.random()*30)+"px";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },6000);
+
+    },300);
+
+}
+
+</script>
+
+</body>
+</html>
